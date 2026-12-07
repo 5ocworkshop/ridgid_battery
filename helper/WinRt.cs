@@ -1,7 +1,7 @@
 // <FILE>helper/WinRt.cs</FILE> - <DESC>WinRT interop helpers usable with only the split WinMetadata (no SDK union Windows.winmd).</DESC>
-// <VERS>VERSION: 0.1.0</VERS>
-// <WCTX>Slice 1 (scan): System.Runtime.WindowsRuntime extensions (AsTask/ToArray) need the SDK-only union metadata, so they are avoided.</WCTX>
-// <CLOG>Created blocking await-with-timeout via Completed callback and IBuffer-to-bytes via DataReader.</CLOG>
+// <VERS>VERSION: 0.2.0</VERS>
+// <WCTX>Helper contract v2: add byte[]-to-IBuffer helper for GATT writes.</WCTX>
+// <CLOG>Added WinRt.ToBuffer using DataWriter.DetachBuffer.</CLOG>
 using System.Threading;
 using Windows.Foundation;
 using Windows.Storage.Streams;
@@ -44,7 +44,16 @@ namespace RigidBleBridge
             }
             return bytes;
         }
+
+        public static IBuffer ToBuffer(byte[] bytes)
+        {
+            using (var writer = new DataWriter())
+            {
+                if (bytes != null && bytes.Length > 0) writer.WriteBytes(bytes);
+                return writer.DetachBuffer();
+            }
+        }
     }
 }
 // <FILE>helper/WinRt.cs</FILE> - <DESC>WinRT interop helpers usable with only the split WinMetadata (no SDK union Windows.winmd).</DESC>
-// <VERS>END OF VERSION: 0.1.0</VERS>
+// <VERS>END OF VERSION: 0.2.0</VERS>

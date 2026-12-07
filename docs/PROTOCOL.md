@@ -1,7 +1,7 @@
 <!-- <FILE>docs/PROTOCOL.md</FILE> - <DESC>BLE GATT protocol specification for RIDGID 18V OCTANE Bluetooth batteries with explicit confidence levels.</DESC> -->
-<!-- <VERS>VERSION: 0.3.0</VERS> -->
-<!-- <WCTX>Public repository cleanup: pure BLE wire protocol specification without legacy app references or real serial numbers.</WCTX> -->
-<!-- <CLOG>Rewrote protocol spec in clean wire-level interoperability terms, anonymized sample serials/MACs, and renamed charge taper current field.</CLOG> -->
+<!-- <VERS>VERSION: 0.4.0</VERS> -->
+<!-- <WCTX>GATT write/control command specification (section 6 expanded with full wire layouts and safety notes).</WCTX> -->
+<!-- <CLOG>Documented full byte-level command framing for all 9 opcodes, 20-byte weekly schedule bit-packing, MTU/notification requirements, and lock/passkey safety warnings.</CLOG> -->
 
 # RIDGID 18V OCTANE Bluetooth Battery Protocol
 
@@ -11,7 +11,7 @@ Confidence levels used throughout:
 - **High:** confirmed wire layout and units.
 - **Medium / Low (inferred):** field layout or unit inferred from multi-pack live captures.
 
-> **Read-only boundary:** `build/rigid-ble-bridge.exe` contains no GATT write code. Section 6 documents the command characteristic (`e50a1b8a-…`) solely as a read-only reference for interpreting response codes on `57d52fe9-…`.
+> **Safety warning:** Passkey and lock commands (`0x01`, `0x03`) modify persistent pack state. RIDGID 18V OCTANE packs have **no physical factory-reset button** to clear a forgotten passkey or locked pack. Always keep a backup of any passkey before writing `SET_NEW_PASSKEY` or enabling a lock.
 
 ---
 
@@ -55,7 +55,7 @@ All 2-byte and 4-byte integer fields are **big-endian**, with two exceptions:
 | 45 | `d3bbe6b2-92e0-4554-8fc8-e62ff62d5616` | `EDR_DATA` | 1 / 22 | High | Event Data Recorder record (`record_number`, `message_type`, + 18B payload; `0x00` when idle) |
 | 48 | `283a0cc8-fbaf-4e31-8ddc-3a7e5ebae10e` | `AMP_TRACE_DATA` | 1 / var | High | Amp-trace stream (same 4B header as `EDR_DATA`; `0x00` when idle) |
 | 51 | `48aef074-4f9a-49c4-991a-298f489eeea1` | `TIME_BETWEEN_CHARGES` | 12 | Med / Low | `u32 BE` max gap s, `u32 BE` last charge-start timestamp, `u32 BE` cumulative time between charges s |
-| 54 | `e50a1b8a-dddd-4b88-a75d-54d24d69efa4` | `COMMAND_PASSKEY` | write | High | Write-only command channel (never written by this tool; see §6) |
+| 54 | `e50a1b8a-dddd-4b88-a75d-54d24d69efa4` | `COMMAND_PASSKEY` | write | High | Write-only command channel (see §6) |
 | 56 | `997b6eca-111f-47e1-978f-c2f04e2f3e91` | `PACK_MODE_AND_PACK_STATUS` | 8 | High | Lock nibble, pack mode, 24-bit LE status flags, `u32 BE` pack RTC |
 | 59 | `1d9e930a-3e4e-4852-b5c5-3a8cb5f9b86b` | `PACK_STATUS_ALERTS_AND_USER_LOCK_OUT` | 22 | High | 7-bit audio-alert mask, active lock type (`[1:3]`), schedule/delay payload (`[3:22]`) |
 | 62 | `91ed7987-f6f0-4084-81a2-f4d9728ec61b` | `CUSTOM_DEVICE_NAME` | ≤15 | High | User-editable UTF-8 name, null-padded (defaults to pack serial) |
@@ -185,12 +185,38 @@ All 2-byte and 4-byte integer fields are **big-endian**, with two exceptions:
 
 ---
 
-## 6. Command Channel Reference (`e50a1b8a-…`, Read-Only Reference)
+## 6. Command Channel (`e50a1b8a-dddd-4b88-a75d-54d24d69efa4`)
 
-Opcodes decoded on `57d52fe9-…` (`RETURN_VALUE_COMMAND_AND_PARAMETERS`):
+### Transport & Framing
+- **MTU:** `USER_DEFINED_NAME` (24 B) and `SCHEDULED_LOCK_UNLOCK` (30 B) exceed the default 20-byte BLE ATT MTU; the link must negotiate MTU `>= 33` (typically 54 B or higher).
+- **Wake handshake (`0x00`):** Optional 11-byte wake packet `0x00` + 10-byte ASCII wake string (`0048455920524944474944`) written to `e50a1b8a-…` on connect.
+- **Standard framing:**
+  - Unprotected commands: `[opcode (1B)] [0x00 × 8] [args…]`
+  - Passkey-protected commands: `[opcode (1B)] [passkey (8B)] [args…]` (passkey is 8 bytes; `0x00 × 8` when no passkey is defined on the pack)
+- **Responses:** Subscribe to notifications on `57d52fe9-6558-4052-a7fe-54f5371bf3e1` before writing (or read it after the write). Status `0x08` (`COMMAND_RECEIVED_MCU_NOTIFIED`) may arrive first, followed by `0x00` (`SUCCESS`) or an error code.
 
-- **Unprotected opcodes:** `0x00` `NO_COMMAND`, `0x02` `USER_DEFINED_NAME`, `0x07` `REQUEST_EDR_AMP_TRACE_RECORDS`, `0x08` `IS_PASSKEY_DEFINED`.
-- **Passkey-protected opcodes:** `0x01` `SET_NEW_PASSKEY`, `0x03` `USER_LOCKOUT`, `0x04` `PACK_STATUS_ALERTS`, `0x05` `LOCATE_BATTERY`, `0x06` `SYNC_RTC`.
+### Command Opcodes & Byte Layouts
+
+| Opcode | Name | Protected? | Payload after 8B passkey | Total Len | Notes |
+|---:|---|---|---|---|---|
+| `0x01` | `SET_NEW_PASSKEY` | Yes | `new_passkey (8B)` | 17 B | `0x00 × 8` as `new_passkey` clears the passkey. |
+| `0x02` | `USER_DEFINED_NAME` | No | `utf8_name` zero-padded to 15 B | 24 B | Max 15 UTF-8 bytes. |
+| `0x03` | `USER_LOCKOUT` | Yes | `[lock_mode (1B)] [mode_args…]` | 11 / 14 / 30 B | See Lock Modes below. |
+| `0x04` | `PACK_STATUS_ALERTS` | Yes | `alert_mask (1B)` | 10 B | 7-bit mask (`0x00` disables all). |
+| `0x05` | `LOCATE_BATTERY` | Yes | `mode (1B)` | 10 B | `0`=off, `1`=audio, `2`=visual, `3`=both. |
+| `0x06` | `SYNC_RTC` | Yes | `unix_epoch_s (u32 BE)` | 13 B | Sets battery UTC RTC. |
+| `0x07` | `REQUEST_EDR_AMP_TRACE_RECORDS` | No | `[subcmd (1B)] [start_record (u24 BE)]` | 13 B | Subcmd: `1`=EDR priority, `2`=EDR non-priority, `3`=last amp trace, `4`=amp traces. Streams notifications on `d3bbe6b2` (1–2) or `283a0cc8` (3–4). |
+| `0x08` | `IS_PASSKEY_DEFINED` | No | *(none)* | 9 B | Response status: `10`=`PASSKEY_IS_DEFINED`, `11`=`PASSKEY_IS_NOT_DEFINED`. |
+
+### `USER_LOCKOUT` (`0x03`) Mode Payloads
+- **Unlock / Disable all locks:** `0x01 0x00` (11 B total)
+- **Manual lock:** `0x01 0x01` (11 B total)
+- **Proximity lock:** `0x02 0x01` (11 B total)
+- **Delayed lock:** `0x03` + `u32 BE` Unix lock timestamp (14 B total)
+- **Scheduled lock:** `0x04` + 20-byte bit-packed weekly schedule (30 B total):
+  - Up to 14 rules (lock + unlock per weekday; Sunday=`0` … Saturday=`6`).
+  - Each rule is 11 bits: `rev(bin(action, 2)) + rev(bin(day, 3)) + rev(bin(utc_half_hour, 6))`, where `action` is `1` (lock) or `2` (unlock) and `utc_half_hour` is `0..47` (`utc_hour * 2 + utc_min // 30`).
+  - Concatenate all rules, right-pad with `'0'` to 160 bits, reverse the 160-bit string, split into twenty 8-bit chunks, reverse the chunk list, and convert each 8-bit chunk to a byte.
 
 <!-- <FILE>docs/PROTOCOL.md</FILE> - <DESC>BLE GATT protocol specification for RIDGID 18V OCTANE Bluetooth batteries with explicit confidence levels.</DESC> -->
-<!-- <VERS>END OF VERSION: 0.3.0</VERS> -->
+<!-- <VERS>END OF VERSION: 0.4.0</VERS> -->

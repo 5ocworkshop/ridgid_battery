@@ -1,7 +1,7 @@
 # <FILE>src/rigid_battery/ui_render_dashboard.py</FILE> - <DESC>Render a self-contained HTML5 + inline SVG web dashboard for RIDGID battery snapshots.</DESC>
-# <VERS>VERSION: 0.3.0</VERS>
-# <WCTX>Public repository cleanup: remove legacy app references and internal vendor field names.</WCTX>
-# <CLOG>Updated dashboard KPI card to use charge_taper_current and cleaned section notes.</CLOG>
+# <VERS>VERSION: 0.4.0</VERS>
+# <WCTX>GATT write/control slice: add safe live-mode Controls panel in server mode while keeping static HTML read-only.</WCTX>
+# <CLOG>Added optional live-mode Controls card (locate, sync RTC, rename, alerts, passkey check) and kept lock/passkey hidden unless explicitly enabled.</CLOG>
 from html import escape
 
 from rigid_battery.col_address import format_address
@@ -97,6 +97,14 @@ th { color: var(--muted-foreground, #94a0b0); font-weight: 600; }
 .panel { display: none; flex-direction: column; gap: 14px; }
 .panel.active { display: flex; }
 .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; vertical-align: middle; margin-right: 3px; }
+.ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.ctrl-input {
+  background: transparent; color: var(--foreground, #e8edf2);
+  border: 1px solid var(--border, #2b323d); border-radius: 8px;
+  padding: 5px 9px; font-size: 12px; font-family: inherit;
+}
+.ctrl-check { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted-foreground, #94a0b0); }
+.btn.danger { border-color: var(--destructive, #ef4444); color: var(--destructive, #ef4444); }
 """
 
 _JS_SWITCH = """
@@ -153,6 +161,52 @@ async function runRead(address) {
     msg.textContent = 'Read error: ' + e.message;
     if (btn) btn.disabled = false;
   }
+}
+async function postControl(path, payload, label) {
+  const msg = document.getElementById('live-msg');
+  msg.textContent = label + '...';
+  try {
+    const res = await fetch(path, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    msg.textContent = `${label}: ${data.status || 'OK'}`;
+  } catch (e) {
+    msg.textContent = `${label} error: ${e.message}`;
+  }
+}
+function ctrlPasskey(addr) {
+  const el = document.getElementById('pk-' + addr);
+  return el ? el.value : '';
+}
+function runLocate(addr, mode) {
+  postControl('/api/locate', {address: addr, mode, passkey: ctrlPasskey(addr)}, 'Locate ' + mode);
+}
+function runSyncRtc(addr) {
+  postControl('/api/sync-rtc', {address: addr, passkey: ctrlPasskey(addr)}, 'Sync RTC');
+}
+function runCheckPasskey(addr) {
+  postControl('/api/check-passkey', {address: addr}, 'Check passkey');
+}
+function runRename(addr) {
+  const el = document.getElementById('name-' + addr);
+  postControl('/api/rename', {address: addr, name: el ? el.value : ''}, 'Rename');
+}
+function runSaveAlerts(addr) {
+  const checks = document.querySelectorAll(`input[name="alert-${addr}"]:checked`);
+  const alerts = Array.from(checks).map(c => c.value);
+  postControl('/api/alerts', {address: addr, alerts, passkey: ctrlPasskey(addr)}, 'Save alerts');
+}
+function runDangerousLock(addr, mode) {
+  if (mode !== 'unlock') {
+    const typed = window.prompt(
+      'WARNING: Locking disables battery output and there is NO physical factory-reset button. Type LOCK to confirm:'
+    );
+    if (typed !== 'LOCK') return;
+  }
+  postControl('/api/lock', {address: addr, mode, confirm: true, passkey: ctrlPasskey(addr)}, 'Lock ' + mode);
 }
 """
 
@@ -353,8 +407,59 @@ def _edr_summary(fm: dict[str, DecodedField]) -> str:
     return f"#{_val(fm, 'edr_record_number')} · {_val(fm, 'edr_message_type')}"
 
 
+def _render_controls_card(
+    addr: str, fm: dict[str, DecodedField], *, allow_dangerous_writes: bool
+) -> str:
+    cur_name = _val(fm, "custom_device_name", "")
+    raw_alerts = fm.get("audio_alerts")
+    active_alerts = (
+        set(raw_alerts.value) if raw_alerts and isinstance(raw_alerts.value, list) else set()
+    )
+    checks = "".join(
+        f'<label class="ctrl-check"><input type="checkbox" name="alert-{escape(addr)}" '
+        f'value="{escape(a)}"{" checked" if a in active_alerts else ""} />{escape(a)}</label>'
+        for a in AUDIO_ALERT_BITS
+    )
+    danger_html = (
+        '<div class="ctrl-row">'
+        '<span class="section-note">Dangerous (explicitly enabled):</span>'
+        f"<button class=\"btn danger\" onclick=\"runDangerousLock('{escape(addr)}', 'manual')\">Manual Lock</button>"
+        f"<button class=\"btn\" onclick=\"runDangerousLock('{escape(addr)}', 'unlock')\">Unlock</button>"
+        "</div>"
+        if allow_dangerous_writes
+        else '<div class="section-note" style="margin-top:8px;">Lock &amp; passkey controls are disabled by default (no physical factory reset on pack).</div>'
+    )
+    return f"""
+  <div class="card">
+    <div class="section-head">
+      <h2 class="section-title">Battery Controls</h2>
+      <span class="section-note">Safe reversible commands</span>
+    </div>
+    <div class="ctrl-row">
+      <button class="btn" onclick="runLocate('{escape(addr)}', 'audio')">Locate Audio</button>
+      <button class="btn" onclick="runLocate('{escape(addr)}', 'visual')">Locate LED</button>
+      <button class="btn" onclick="runLocate('{escape(addr)}', 'both')">Locate Both</button>
+      <button class="btn" onclick="runLocate('{escape(addr)}', 'off')">Stop Locate</button>
+      <button class="btn" onclick="runSyncRtc('{escape(addr)}')">Sync Clock (RTC)</button>
+      <button class="btn" onclick="runCheckPasskey('{escape(addr)}')">Check Passkey</button>
+    </div>
+    <div class="ctrl-row">
+      <input id="name-{escape(addr)}" class="ctrl-input mono" maxlength="15" value="{escape(cur_name)}" placeholder="Custom name (max 15)" />
+      <button class="btn" onclick="runRename('{escape(addr)}')">Rename</button>
+      <input id="pk-{escape(addr)}" class="ctrl-input mono" type="password" maxlength="20" placeholder="Passkey (blank if unset)" />
+    </div>
+    <div class="ctrl-row">{checks}<button class="btn" onclick="runSaveAlerts('{escape(addr)}')">Save Alerts</button></div>
+    {danger_html}
+  </div>"""
+
+
 def _render_battery_panel(
-    addr: str, history: list[StoredSnapshot], *, active: bool, live_api: bool
+    addr: str,
+    history: list[StoredSnapshot],
+    *,
+    active: bool,
+    live_api: bool,
+    allow_dangerous_writes: bool = False,
 ) -> str:
     latest = history[-1]
     fm = _field_map(latest.fields)
@@ -481,6 +586,7 @@ def _render_battery_panel(
       <div class="flags">{_render_audio_alerts(fm)}</div>
     </div>
   </div>
+{(_render_controls_card(addr, fm, allow_dangerous_writes=allow_dangerous_writes) if live_api else "")}
 
   <div class="card">
     <details>
@@ -502,6 +608,7 @@ def render_dashboard(
     *,
     selected: str | None = None,
     live_api: bool = False,
+    allow_dangerous_writes: bool = False,
 ) -> str:
     """Render a self-contained HTML5 dashboard for all stored batteries."""
     addrs = list(batteries)
@@ -524,7 +631,7 @@ def render_dashboard(
     live_controls = (
         '<div class="actions">'
         '<button id="btn-scan" class="btn" onclick="runScan()">Scan BLE (10s)</button>'
-        '<span id="live-msg" class="status-msg">Read-only mode</span>'
+        '<span id="live-msg" class="status-msg">Live mode (lock/passkey disabled)</span>'
         "</div>"
         if live_api
         else ""
@@ -533,7 +640,11 @@ def render_dashboard(
     if addrs:
         body = "".join(
             _render_battery_panel(
-                addr, batteries[addr], active=(addr == active_addr), live_api=live_api
+                addr,
+                batteries[addr],
+                active=(addr == active_addr),
+                live_api=live_api,
+                allow_dangerous_writes=allow_dangerous_writes,
             )
             for addr in addrs
         )
@@ -574,4 +685,4 @@ def render_dashboard(
 
 
 # <FILE>src/rigid_battery/ui_render_dashboard.py</FILE> - <DESC>Render a self-contained HTML5 + inline SVG web dashboard for RIDGID battery snapshots.</DESC>
-# <VERS>END OF VERSION: 0.3.0</VERS>
+# <VERS>END OF VERSION: 0.4.0</VERS>

@@ -1,7 +1,7 @@
 # <FILE>src/rigid_battery/cls_bridge_runner.py</FILE> - <DESC>Run the Windows BLE helper and turn its contract output into DTOs or typed errors.</DESC>
-# <VERS>VERSION: 0.1.0</VERS>
-# <WCTX>Slice 1 (scan) and slice 2 (read).</WCTX>
-# <CLOG>Created runner with deadline, hello/end framing checks, and error-code mapping.</CLOG>
+# <VERS>VERSION: 0.2.0</VERS>
+# <WCTX>Helper contract v2: add GATT write transport method.</WCTX>
+# <CLOG>Added BridgeRunner.write returning WriteResult with ack, notifications, and optional fallback response read.</CLOG>
 import logging
 import subprocess
 import time
@@ -15,7 +15,10 @@ from rigid_battery.dto_bridge import (
     Characteristic,
     DeviceInfo,
     Hello,
+    NotifyPacket,
     Snapshot,
+    WriteAck,
+    WriteResult,
 )
 from rigid_battery.errors import (
     BridgeProtocolError,
@@ -58,6 +61,60 @@ class BridgeRunner:
             raise BridgeProtocolError(f"read produced {len(devices)} device lines (expected 1)")
         chars = tuple(m for m in messages if isinstance(m, Characteristic))
         return Snapshot(device=devices[0], characteristics=chars)
+
+    def write(
+        self,
+        address: str,
+        *,
+        service: str,
+        char: str,
+        value: bytes,
+        handshake: bytes | None = None,
+        notify_char: str | None = None,
+        notify_wait_ms: int = 2000,
+        notify_max: int = 2,
+        response_char: str | None = None,
+        timeout_ms: int = 15000,
+    ) -> WriteResult:
+        args = [
+            "write",
+            "--address",
+            address,
+            "--service",
+            service,
+            "--char",
+            char,
+            "--value",
+            value.hex(),
+            "--notify-wait-ms",
+            str(notify_wait_ms),
+            "--notify-max",
+            str(notify_max),
+            "--timeout-ms",
+            str(timeout_ms),
+        ]
+        if handshake:
+            args.extend(["--handshake", handshake.hex()])
+        if notify_char is not None:
+            args.extend(["--notify-char", notify_char])
+        if response_char is not None:
+            args.extend(["--response-char", response_char])
+        deadline = (timeout_ms * 3 + notify_wait_ms) / 1000 + self._grace_s
+        messages = self._run(args, deadline_s=deadline)
+        devices = [m for m in messages if isinstance(m, DeviceInfo)]
+        acks = [m for m in messages if isinstance(m, WriteAck)]
+        if len(devices) != 1 or len(acks) != 1:
+            raise BridgeProtocolError(
+                f"write produced {len(devices)} device and {len(acks)} write lines (expected 1 each)"
+            )
+        notifications = tuple(m for m in messages if isinstance(m, NotifyPacket))
+        chars = [m for m in messages if isinstance(m, Characteristic)]
+        return WriteResult(
+            device=devices[0],
+            ack=acks[0],
+            notifications=notifications,
+            response_char=chars[-1] if chars else None,
+        )
 
     def _run(self, args: list[str], *, deadline_s: float) -> list[BridgeMessage]:
         started = time.monotonic()
@@ -108,4 +165,4 @@ class BridgeRunner:
 
 
 # <FILE>src/rigid_battery/cls_bridge_runner.py</FILE> - <DESC>Run the Windows BLE helper and turn its contract output into DTOs or typed errors.</DESC>
-# <VERS>END OF VERSION: 0.1.0</VERS>
+# <VERS>END OF VERSION: 0.2.0</VERS>

@@ -1,10 +1,11 @@
-# <FILE>src/rigid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1.</DESC>
-# <VERS>VERSION: 0.1.0</VERS>
-# <WCTX>Slice 1 (scan) and slice 2 (read).</WCTX>
-# <CLOG>Created immutable DTOs for every v1 message type plus the Snapshot aggregate.</CLOG>
+# <FILE>src/rigid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1/v2.</DESC>
+# <VERS>VERSION: 0.2.0</VERS>
+# <WCTX>Helper contract v2: add write acknowledgment, notification packet, and WriteResult DTOs.</WCTX>
+# <CLOG>Added SUPPORTED_SCHEMAS (1, 2), WriteAck, NotifyPacket, and WriteResult immutable DTOs.</CLOG>
 from dataclasses import dataclass
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+SUPPORTED_SCHEMAS: tuple[int, ...] = (1, 2)
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,6 +50,21 @@ class Characteristic:
 
 
 @dataclass(frozen=True, slots=True)
+class WriteAck:
+    service: str
+    uuid: str
+    status: str
+    bytes_written: int
+
+
+@dataclass(frozen=True, slots=True)
+class NotifyPacket:
+    ts: str
+    uuid: str
+    value: bytes
+
+
+@dataclass(frozen=True, slots=True)
 class BridgeError:
     code: str
     message: str
@@ -59,7 +75,16 @@ class BridgeEnd:
     ok: bool
 
 
-type BridgeMessage = Hello | Advertisement | DeviceInfo | Characteristic | BridgeError | BridgeEnd
+type BridgeMessage = (
+    Hello
+    | Advertisement
+    | DeviceInfo
+    | Characteristic
+    | WriteAck
+    | NotifyPacket
+    | BridgeError
+    | BridgeEnd
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,5 +95,15 @@ class Snapshot:
     characteristics: tuple[Characteristic, ...]
 
 
-# <FILE>src/rigid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1.</DESC>
-# <VERS>END OF VERSION: 0.1.0</VERS>
+@dataclass(frozen=True, slots=True)
+class WriteResult:
+    """Result of one GATT write plus any captured notifications and optional fallback read."""
+
+    device: DeviceInfo
+    ack: WriteAck
+    notifications: tuple[NotifyPacket, ...]
+    response_char: Characteristic | None
+
+
+# <FILE>src/rigid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1/v2.</DESC>
+# <VERS>END OF VERSION: 0.2.0</VERS>

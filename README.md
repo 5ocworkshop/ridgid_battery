@@ -1,13 +1,13 @@
 <!-- <FILE>README.md</FILE> - <DESC>Project overview, Bluetooth discovery instructions, CLI commands, and dashboard usage for RIDGID 18V OCTANE batteries.</DESC> -->
-<!-- <VERS>VERSION: 0.2.0</VERS> -->
-<!-- <WCTX>Public repository cleanup: remove legacy app references and real device addresses.</WCTX> -->
-<!-- <CLOG>Cleaned documentation links, placeholder example MAC, and telemetry field descriptions.</CLOG> -->
+<!-- <VERS>VERSION: 0.3.0</VERS> -->
+<!-- <WCTX>GATT write/control slice with strict confirmation guards for lock and passkey commands.</WCTX> -->
+<!-- <CLOG>Documented safe control CLI commands (locate, sync-rtc, rename, alerts, check-passkey, edr) and safety-guarded lock/passkey controls.</CLOG> -->
 
-# RIDGID 18V OCTANE Battery Reader & Dashboard
+# RIDGID 18V OCTANE Battery Reader & Control Dashboard
 
-A **strictly read-only** BLE diagnostic reader and local web dashboard for **RIDGID 18V OCTANE Bluetooth** battery packs (`R8400803`, `R8400806`, `R8400809`, `R840088`). Built for WSL2 + Windows BLE using a tiny C# WinRT bridge (`build/rigid-ble-bridge.exe`) and zero-dependency Python 3.12+.
+A local BLE diagnostic reader, control CLI, and web dashboard for **RIDGID 18V OCTANE Bluetooth** battery packs (`R8400803`, `R8400806`, `R8400809`, `R840088`). Built for WSL2 + Windows BLE using a small C# WinRT bridge (`build/rigid-ble-bridge.exe`) and zero-dependency Python 3.12+.
 
-> **Safety boundary:** The BLE bridge contains **no GATT write code**. It cannot lock, brick, clear passkeys, or alter firmware state on a battery pack.
+> **Safety guardrails:** High-risk commands that can lock out a battery (`lock`) or set/clear a passkey (`passkey`) require explicit CLI confirmation flags (`--confirm-lock` / `--confirm-passkey`) and are **disabled (`403 Forbidden`) by default** on the local web server unless started with `--allow-dangerous-writes`. RIDGID 18V OCTANE packs have **no physical factory-reset button** to clear a lost passkey or locked battery.
 
 ---
 
@@ -51,19 +51,55 @@ just scan
 just read F8:F0:05:00:00:01
 ```
 
-### 3. View the Web Dashboard
-- **Static self-contained HTML export** (opens directly in any browser, no server or CDN required):
+### 3. Control Commands (Safe Reversible vs. Guarded)
+
+**Safe reversible commands:**
+```bash
+# Flash LEDs and/or beep the battery buzzer to locate it
+uv run rigid-battery locate F8:F0:05:00:00:01 --mode both     # audio | visual | both | off
+
+# Sync the battery's internal UTC clock to the host clock
+uv run rigid-battery sync-rtc F8:F0:05:00:00:01
+
+# Set custom battery name (1..15 UTF-8 bytes)
+uv run rigid-battery rename F8:F0:05:00:00:01 "Shop 6Ah #1"
+
+# Configure on-pack audio alerts (or --clear to disable all)
+uv run rigid-battery alerts F8:F0:05:00:00:01 --enable BELOW_10_PERCENT DONE_CHARGING
+uv run rigid-battery alerts F8:F0:05:00:00:01 --clear
+
+# Check whether a passkey is currently set on the pack
+uv run rigid-battery check-passkey F8:F0:05:00:00:01
+
+# Pull buffered EDR or amp-trace notification records
+uv run rigid-battery edr F8:F0:05:00:00:01 --kind edr-priority
+```
+
+**Guarded high-risk commands (no physical factory reset exists on the pack):**
+```bash
+# Unlocking is always allowed (pass --passkey if one is set)
+uv run rigid-battery lock F8:F0:05:00:00:01 unlock
+
+# Enabling any lock mode (manual | proximity | delayed | scheduled) refuses without --confirm-lock
+uv run rigid-battery lock F8:F0:05:00:00:01 manual --confirm-lock
+
+# Setting or clearing a passkey refuses without --confirm-passkey
+uv run rigid-battery passkey F8:F0:05:00:00:01 set --new 12345678 --confirm-passkey
+```
+
+### 4. View the Web Dashboard
+- **Static self-contained HTML export** (read-only; opens directly in any browser, no server or CDN required):
   ```bash
   just dashboard
   # writes data/dashboard.html
   ```
-- **Local live dashboard server** (read-only HTTP server with **Scan BLE** and **Read Now** buttons and multi-battery tabs):
+- **Local live dashboard server** (Scan, Read, and safe Battery Controls; lock/passkey routes return `403` unless `--allow-dangerous-writes` is passed):
   ```bash
   just dashboard-serve
   # serves http://127.0.0.1:8765
   ```
 
-### 4. Run Checks
+### 5. Run Checks
 ```bash
 just check   # ruff format --check, ruff check, mypy --strict, pytest
 ```
@@ -88,4 +124,4 @@ All 24 GATT characteristics exposed by `R8400806` (FW `02.00.07`, SW `00.03.94`)
 - [steering/INTENTIONS.md](steering/INTENTIONS.md) — Project goals, constraints, and durable decisions.
 
 <!-- <FILE>README.md</FILE> - <DESC>Project overview, Bluetooth discovery instructions, CLI commands, and dashboard usage for RIDGID 18V OCTANE batteries.</DESC> -->
-<!-- <VERS>END OF VERSION: 0.2.0</VERS> -->
+<!-- <VERS>END OF VERSION: 0.3.0</VERS> -->

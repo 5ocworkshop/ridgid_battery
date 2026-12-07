@@ -26,7 +26,7 @@ def test_hello() -> None:
 
 def test_hello_rejects_unsupported_schema() -> None:
     with pytest.raises(BridgeProtocolError, match="schema"):
-        parse_bridge_line('{"type":"hello","schema":2,"helper":"x","version":"1"}')
+        parse_bridge_line('{"type":"hello","schema":99,"helper":"x","version":"1"}')
 
 
 def test_adv_full() -> None:
