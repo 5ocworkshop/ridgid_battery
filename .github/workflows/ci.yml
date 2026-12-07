@@ -1,0 +1,34 @@
+# <FILE>.github/workflows/ci.yml</FILE> - <DESC>CI: run the same Justfile gates as local development.</DESC>
+# <VERS>VERSION: 0.1.0</VERS>
+# <WCTX>Initial scaffold. The Windows helper build needs csc.exe and is verified locally only.</WCTX>
+# <CLOG>Added check job and manifest/weekly-triggered dependency audit job.</CLOG>
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - run: uv sync --locked
+      - run: just check
+
+  audit:
+    if: github.event_name == 'schedule' || contains(join(github.event.commits.*.modified, ','), 'uv.lock') || contains(join(github.event.commits.*.modified, ','), 'pyproject.toml')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - run: uv sync --locked
+      - run: just audit
+# <FILE>.github/workflows/ci.yml</FILE> - <DESC>CI: run the same Justfile gates as local development.</DESC>
+# <VERS>END OF VERSION: 0.1.0</VERS>

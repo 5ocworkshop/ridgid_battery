@@ -1,0 +1,27 @@
+{"type":"hello","schema":1,"helper":"rigid-ble-bridge","version":"0.1.0"}
+{"type":"device","address":"F8F005000001","name":"RIDGID Battery","connection":"Connected"}
+{"type":"char","service":"00001800-0000-1000-8000-00805f9b34fb","uuid":"00002a00-0000-1000-8000-00805f9b34fb","handle":2,"props":["Read"],"status":"Success","value":"5249444749442042617474657279"}
+{"type":"char","service":"00001800-0000-1000-8000-00805f9b34fb","uuid":"00002a01-0000-1000-8000-00805f9b34fb","handle":4,"props":["Read"],"status":"Success","value":"0000"}
+{"type":"char","service":"0000180a-0000-1000-8000-00805f9b34fb","uuid":"00002a29-0000-1000-8000-00805f9b34fb","handle":8,"props":["Read"],"status":"Success","value":"524944474944"}
+{"type":"char","service":"0000180a-0000-1000-8000-00805f9b34fb","uuid":"00002a24-0000-1000-8000-00805f9b34fb","handle":10,"props":["Read"],"status":"Success","value":"5238343030383036"}
+{"type":"char","service":"0000180a-0000-1000-8000-00805f9b34fb","uuid":"00002a25-0000-1000-8000-00805f9b34fb","handle":12,"props":["Read"],"status":"Success","value":"3130303030303030304141317c435330303030304e303030303031"}
+{"type":"char","service":"0000180a-0000-1000-8000-00805f9b34fb","uuid":"00002a27-0000-1000-8000-00805f9b34fb","handle":14,"props":["Read"],"status":"Success","value":"51"}
+{"type":"char","service":"0000180a-0000-1000-8000-00805f9b34fb","uuid":"00002a26-0000-1000-8000-00805f9b34fb","handle":16,"props":["Read"],"status":"Success","value":"30322e30302e3037"}
+{"type":"char","service":"0000180a-0000-1000-8000-00805f9b34fb","uuid":"00002a28-0000-1000-8000-00805f9b34fb","handle":18,"props":["Read"],"status":"Success","value":"30302e30332e3934"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"b075b9bb-096b-467d-bf81-406f62e24a5e","handle":21,"props":["Read","Notify"],"status":"Success","value":"5cb22806"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"66b6ec62-eede-447c-8442-75ae2e98b8a9","handle":24,"props":["Read","Notify"],"status":"Success","value":"16509a0006f23f040011d6850000000002"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"e4f26ee3-3d05-4777-af27-5d05ca93d204","handle":27,"props":["Read","Notify"],"status":"Success","value":"0000001e509150c150fa51265132"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"f9d8f84e-97fd-4783-bdc9-2dd15d63a3cd","handle":30,"props":["Read","Notify"],"status":"Success","value":"000c0000000000000000000000030022"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"087c88a6-5b4e-4593-ae51-ec317a0f8aa7","handle":33,"props":["Read","Notify"],"status":"Success","value":"104e65115bcf104c65115bcf104c65115bcf105565115bcf105265115bcf"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"cd0447e8-370a-4aa8-aa3a-94358df891c3","handle":36,"props":["Read","Notify"],"status":"Success","value":"085665115bcf088a65115bcf08c965115bcf088e65115bcf06fc65115bcf"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"bb22501e-18e6-4f9d-bcb4-24c327cf5a78","handle":39,"props":["Read","Notify"],"status":"Success","value":"0565115bcf3265115bcf6af35a6a"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"5a11c2c8-06df-4054-8912-9120d527c5e5","handle":42,"props":["Read","Notify"],"status":"Success","value":"00000000000000000000000000000000000000000000000000000000000000000000000000000000"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"d3bbe6b2-92e0-4554-8fc8-e62ff62d5616","handle":45,"props":["Read","Notify"],"status":"Success","value":"c312c08210201023102081c412008310281020001879"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"283a0cc8-fbaf-4e31-8ddc-3a7e5ebae10e","handle":48,"props":["Read","Notify"],"status":"Success","value":"00"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"48aef074-4f9a-49c4-991a-298f489eeea1","handle":51,"props":["Read","Notify"],"status":"Success","value":"06662f176af34bf50e3b44d8"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"e50a1b8a-dddd-4b88-a75d-54d24d69efa4","handle":54,"props":["Write"],"status":"NotReadable","value":null}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"997b6eca-111f-47e1-978f-c2f04e2f3e91","handle":56,"props":["Read","Notify"],"status":"Success","value":"110000006b171d43"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"1d9e930a-3e4e-4852-b5c5-3a8cb5f9b86b","handle":59,"props":["Read","Notify"],"status":"Success","value":"00000000000000000000000000000000000000000000"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"91ed7987-f6f0-4084-81a2-f4d9728ec61b","handle":62,"props":["Read","Notify"],"status":"Success","value":"435330303030304e30303030303100"}
+{"type":"char","service":"445f2252-f66d-4e4d-9ec6-8cf4ce917611","uuid":"57d52fe9-6558-4052-a7fe-54f5371bf3e1","handle":65,"props":["Read","Notify"],"status":"Success","value":"0200000000000000000000"}
+{"type":"end","ok":true}

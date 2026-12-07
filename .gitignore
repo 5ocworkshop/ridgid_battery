@@ -1,0 +1,19 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Compiled Windows helper and build stamps
+build/
+
+# Captured battery snapshots, logs, heartbeats (may contain serial numbers)
+data/
+
+# Local recycle bin / scratch
+recyclebin/
+scratch/
