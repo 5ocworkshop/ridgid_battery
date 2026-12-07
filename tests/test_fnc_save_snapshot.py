@@ -6,8 +6,8 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
-from rigid_battery.fnc_save_snapshot import save_snapshot
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.fnc_save_snapshot import save_snapshot
 from tests.fakes import fixture_snapshot
 
 CAPTURED = datetime(2026, 12, 7, 19, 7, 0, tzinfo=UTC)

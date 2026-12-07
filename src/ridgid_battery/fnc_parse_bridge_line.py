@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/fnc_parse_bridge_line.py</FILE> - <DESC>Parse and validate one helper JSON line into a contract DTO.</DESC>
+# <FILE>src/ridgid_battery/fnc_parse_bridge_line.py</FILE> - <DESC>Parse and validate one helper JSON line into a contract DTO.</DESC>
 # <VERS>VERSION: 0.2.0</VERS>
 # <WCTX>Helper contract v2: parse write and notify JSON lines and accept schema 1 or 2.</WCTX>
 # <CLOG>Added write and notify message parsing, SUPPORTED_SCHEMAS validation, and dispatch table.</CLOG>
@@ -6,7 +6,7 @@ import json
 from collections.abc import Callable
 from typing import Any
 
-from rigid_battery.dto_bridge import (
+from ridgid_battery.dto_bridge import (
     SUPPORTED_SCHEMAS,
     Advertisement,
     BridgeEnd,
@@ -19,7 +19,7 @@ from rigid_battery.dto_bridge import (
     NotifyPacket,
     WriteAck,
 )
-from rigid_battery.errors import BridgeProtocolError
+from ridgid_battery.errors import BridgeProtocolError
 
 
 def _parse_hello(obj: dict[str, Any]) -> BridgeMessage:
@@ -163,5 +163,5 @@ def _hex(obj: dict[str, Any], key: str) -> bytes:
         raise BridgeProtocolError(f"field {key!r} is not valid hex: {text[:40]!r}") from exc
 
 
-# <FILE>src/rigid_battery/fnc_parse_bridge_line.py</FILE> - <DESC>Parse and validate one helper JSON line into a contract DTO.</DESC>
+# <FILE>src/ridgid_battery/fnc_parse_bridge_line.py</FILE> - <DESC>Parse and validate one helper JSON line into a contract DTO.</DESC>
 # <VERS>END OF VERSION: 0.2.0</VERS>

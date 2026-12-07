@@ -27,13 +27,13 @@ audit:
 
 # Compile the Windows BLE helper (needs C: mounted; see steering/INTENTIONS.md).
 build:
-    uv run rigid-battery build-helper
+    uv run ridgid-battery build-helper
 
 dashboard:
-    uv run rigid-battery dashboard
+    uv run ridgid-battery dashboard
 
 dashboard-serve:
-    uv run rigid-battery dashboard --serve
+    uv run ridgid-battery dashboard --serve
 
 # <FILE>Justfile</FILE> - <DESC>Canonical project commands shared by local runs and CI.</DESC>
 # <VERS>END OF VERSION: 0.2.0</VERS>

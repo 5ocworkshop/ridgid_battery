@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/fnc_decode_snapshot.py</FILE> - <DESC>Decode every characteristic of a snapshot into labelled fields; never drops one.</DESC>
+# <FILE>src/ridgid_battery/fnc_decode_snapshot.py</FILE> - <DESC>Decode every characteristic of a snapshot into labelled fields; never drops one.</DESC>
 # <VERS>VERSION: 0.3.0</VERS>
 # <WCTX>Two-pack protocol decoding (5a11c2c8 OCTANE tool and 00002a01 GAP appearance).</WCTX>
 # <CLOG>Added decoders for GAP appearance (00002a01) and OCTANE tool info (5a11c2c8) so all 24 pack characteristics decode cleanly.</CLOG>
@@ -6,9 +6,9 @@ from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime
 
-from rigid_battery import col_decode_ridgid as r
-from rigid_battery.dto_bridge import Characteristic, Snapshot
-from rigid_battery.dto_decoded import DecodedField
+from ridgid_battery import col_decode_ridgid as r
+from ridgid_battery.dto_bridge import Characteristic, Snapshot
+from ridgid_battery.dto_decoded import DecodedField
 
 type Decoder = Callable[[bytes, datetime], list[DecodedField]]
 
@@ -136,5 +136,5 @@ def _decode(char: Characteristic, captured: datetime) -> list[DecodedField]:
     return decoder(char.value, captured)
 
 
-# <FILE>src/rigid_battery/fnc_decode_snapshot.py</FILE> - <DESC>Decode every characteristic of a snapshot into labelled fields; never drops one.</DESC>
+# <FILE>src/ridgid_battery/fnc_decode_snapshot.py</FILE> - <DESC>Decode every characteristic of a snapshot into labelled fields; never drops one.</DESC>
 # <VERS>END OF VERSION: 0.3.0</VERS>

@@ -5,7 +5,7 @@
 using Windows.Devices.Bluetooth;
 using Windows.Devices.Radios;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal static class RadioCheck
     {

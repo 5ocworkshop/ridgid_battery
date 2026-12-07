@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
-from rigid_battery.fnc_load_snapshots import load_all_snapshots, load_snapshot_file
-from rigid_battery.fnc_save_snapshot import save_snapshot
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.fnc_load_snapshots import load_all_snapshots, load_snapshot_file
+from ridgid_battery.fnc_save_snapshot import save_snapshot
 from tests.fakes import fixture_snapshot
 
 

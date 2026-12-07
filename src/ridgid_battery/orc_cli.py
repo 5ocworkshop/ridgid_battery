@@ -1,10 +1,10 @@
-# <FILE>src/rigid_battery/orc_cli.py</FILE> - <DESC>rigid-battery CLI: argument parsing, command orchestration, safety guards, exit codes.</DESC>
+# <FILE>src/ridgid_battery/orc_cli.py</FILE> - <DESC>ridgid-battery CLI: argument parsing, command orchestration, safety guards, exit codes.</DESC>
 # <VERS>VERSION: 0.4.0</VERS>
 # <WCTX>GATT write/control slice with strict lock/passkey safety guards.</WCTX>
 # <CLOG>Added rename, locate, sync-rtc, alerts, check-passkey, edr, and confirmation-guarded lock and passkey subcommands plus --allow-dangerous-writes on dashboard --serve.</CLOG>
-"""rigid-battery: read and control RIDGID 18V OCTANE Bluetooth batteries.
+"""ridgid-battery: read and control RIDGID 18V OCTANE Bluetooth batteries.
 
-Bluetooth access goes through a small Windows helper (build/rigid-ble-bridge.exe) compiled from
+Bluetooth access goes through a small Windows helper (build/ridgid-ble-bridge.exe) compiled from
 helper/*.cs with the C# compiler built into Windows. High-risk lock and passkey commands require
 explicit confirmation flags because packs have no physical factory-reset button.
 """
@@ -19,10 +19,10 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-from rigid_battery.cls_bridge_runner import BridgeRunner
-from rigid_battery.col_address import normalize_address
-from rigid_battery.col_decode_ridgid import AUDIO_ALERT_BITS
-from rigid_battery.col_encode_ridgid import (
+from ridgid_battery.cls_bridge_runner import BridgeRunner
+from ridgid_battery.col_address import normalize_address
+from ridgid_battery.col_decode_ridgid import AUDIO_ALERT_BITS
+from ridgid_battery.col_encode_ridgid import (
     EDR_KINDS,
     LOCATE_MODES,
     encode_audio_alerts,
@@ -38,24 +38,24 @@ from rigid_battery.col_encode_ridgid import (
     encode_unlock,
     parse_passkey,
 )
-from rigid_battery.col_snapshot_json import snapshot_document
-from rigid_battery.errors import RigidBatteryError
-from rigid_battery.fnc_build_helper import build_helper, default_build_config
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
-from rigid_battery.fnc_load_snapshots import load_all_snapshots
-from rigid_battery.fnc_save_snapshot import save_snapshot
-from rigid_battery.fnc_send_command import (
+from ridgid_battery.col_snapshot_json import snapshot_document
+from ridgid_battery.errors import RidgidBatteryError
+from ridgid_battery.fnc_build_helper import build_helper, default_build_config
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.fnc_load_snapshots import load_all_snapshots
+from ridgid_battery.fnc_save_snapshot import save_snapshot
+from ridgid_battery.fnc_send_command import (
     CommandOutcome,
     EdrRecordPacket,
     request_edr_records,
     send_command,
 )
-from rigid_battery.fnc_summarize_scan import ScannedDevice, summarize_scan
-from rigid_battery.orc_dashboard_server import create_dashboard_server
-from rigid_battery.orc_logging_setup import setup_logging
-from rigid_battery.ui_render_dashboard import render_dashboard
-from rigid_battery.ui_render_report import render_report
-from rigid_battery.ui_render_scan import render_scan
+from ridgid_battery.fnc_summarize_scan import ScannedDevice, summarize_scan
+from ridgid_battery.orc_dashboard_server import create_dashboard_server
+from ridgid_battery.orc_logging_setup import setup_logging
+from ridgid_battery.ui_render_dashboard import render_dashboard
+from ridgid_battery.ui_render_report import render_report
+from ridgid_battery.ui_render_scan import render_scan
 
 log = logging.getLogger(__name__)
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -109,7 +109,7 @@ def _add_write_common(p: argparse.ArgumentParser, *, with_passkey: bool = True) 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="rigid-battery",
+        prog="ridgid-battery",
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -125,7 +125,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="use this helper executable instead of building build/"
-        "rigid-ble-bridge.exe (skips the build check)",
+        "ridgid-ble-bridge.exe (skips the build check)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -541,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    except RigidBatteryError as exc:
+    except RidgidBatteryError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return exc.exit_code
     except KeyboardInterrupt:
@@ -555,5 +555,5 @@ def main(argv: list[str] | None = None) -> int:
 if __name__ == "__main__":
     sys.exit(main())
 
-# <FILE>src/rigid_battery/orc_cli.py</FILE> - <DESC>rigid-battery CLI: argument parsing, command orchestration, safety guards, exit codes.</DESC>
+# <FILE>src/ridgid_battery/orc_cli.py</FILE> - <DESC>ridgid-battery CLI: argument parsing, command orchestration, safety guards, exit codes.</DESC>
 # <VERS>END OF VERSION: 0.4.0</VERS>

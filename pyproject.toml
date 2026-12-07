@@ -1,12 +1,12 @@
 [project]
-name = "rigid-battery"
+name = "ridgid-battery"
 version = "0.1.0"
 description = "Read and decode telemetry from RIDGID OCTANE Bluetooth batteries via a self-contained Windows BLE helper."
 requires-python = ">=3.13"
 dependencies = []
 
 [project.scripts]
-rigid-battery = "rigid_battery.orc_cli:main"
+ridgid-battery = "ridgid_battery.orc_cli:main"
 
 [build-system]
 requires = ["uv_build>=0.9,<1"]

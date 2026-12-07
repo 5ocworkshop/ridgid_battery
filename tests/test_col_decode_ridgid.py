@@ -4,8 +4,8 @@
 # <CLOG>Updated taper current field assertions, anonymized sample serial, and cleaned comments.</CLOG>
 from datetime import UTC, datetime
 
-from rigid_battery import col_decode_ridgid as d
-from rigid_battery.dto_decoded import DecodedField
+from ridgid_battery import col_decode_ridgid as d
+from ridgid_battery.dto_decoded import DecodedField
 
 CAPTURED = datetime(2026, 12, 7, 19, 7, 0, tzinfo=UTC)
 

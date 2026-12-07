@@ -11,7 +11,7 @@ using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.GenericAttributeProfile;
 using Windows.Foundation;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal static class WriteCommand
     {

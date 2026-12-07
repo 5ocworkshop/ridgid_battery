@@ -1,16 +1,16 @@
-# <FILE>src/rigid_battery/fnc_send_command.py</FILE> - <DESC>Send an encoded RIDGID GATT command through BridgeRunner and decode the pack response.</DESC>
+# <FILE>src/ridgid_battery/fnc_send_command.py</FILE> - <DESC>Send an encoded RIDGID GATT command through BridgeRunner and decode the pack response.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>GATT write/control slice (helper contract v2).</WCTX>
 # <CLOG>Created send_command and request_edr_records with notification capture, fallback response read, and CommandOutcome DTO.</CLOG>
 from dataclasses import dataclass
 
-from rigid_battery.cls_bridge_runner import BridgeRunner
-from rigid_battery.col_decode_ridgid import (
+from ridgid_battery.cls_bridge_runner import BridgeRunner
+from ridgid_battery.col_decode_ridgid import (
     decode_amp_trace,
     decode_command_response,
     decode_edr_record,
 )
-from rigid_battery.col_encode_ridgid import (
+from ridgid_battery.col_encode_ridgid import (
     COMMAND_CHAR_UUID,
     EDR_CHAR_UUID,
     EDR_KINDS,
@@ -19,7 +19,7 @@ from rigid_battery.col_encode_ridgid import (
     RIDGID_SERVICE_UUID,
     encode_request_edr,
 )
-from rigid_battery.dto_decoded import DecodedField
+from ridgid_battery.dto_decoded import DecodedField
 
 _OK_STATUSES: frozenset[str] = frozenset(
     {
@@ -132,5 +132,5 @@ def request_edr_records(
     ]
 
 
-# <FILE>src/rigid_battery/fnc_send_command.py</FILE> - <DESC>Send an encoded RIDGID GATT command through BridgeRunner and decode the pack response.</DESC>
+# <FILE>src/ridgid_battery/fnc_send_command.py</FILE> - <DESC>Send an encoded RIDGID GATT command through BridgeRunner and decode the pack response.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

@@ -4,7 +4,7 @@
 # <CLOG>Created contract tests for every v1 message type and rejection paths.</CLOG>
 import pytest
 
-from rigid_battery.dto_bridge import (
+from ridgid_battery.dto_bridge import (
     Advertisement,
     BridgeEnd,
     BridgeError,
@@ -13,15 +13,15 @@ from rigid_battery.dto_bridge import (
     Hello,
     ManufacturerData,
 )
-from rigid_battery.errors import BridgeProtocolError
-from rigid_battery.fnc_parse_bridge_line import parse_bridge_line
+from ridgid_battery.errors import BridgeProtocolError
+from ridgid_battery.fnc_parse_bridge_line import parse_bridge_line
 
 
 def test_hello() -> None:
     msg = parse_bridge_line(
-        '{"type":"hello","schema":1,"helper":"rigid-ble-bridge","version":"0.1.0"}'
+        '{"type":"hello","schema":1,"helper":"ridgid-ble-bridge","version":"0.1.0"}'
     )
-    assert msg == Hello(schema=1, helper="rigid-ble-bridge", version="0.1.0")
+    assert msg == Hello(schema=1, helper="ridgid-ble-bridge", version="0.1.0")
 
 
 def test_hello_rejects_unsupported_schema() -> None:

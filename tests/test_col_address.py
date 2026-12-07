@@ -4,7 +4,7 @@
 # <CLOG>Created normalization and formatting tests.</CLOG>
 import pytest
 
-from rigid_battery.col_address import format_address, normalize_address
+from ridgid_battery.col_address import format_address, normalize_address
 
 
 @pytest.mark.parametrize(

@@ -12,11 +12,11 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from rigid_battery.errors import DeviceNotFoundError
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
-from rigid_battery.fnc_save_snapshot import save_snapshot
-from rigid_battery.fnc_summarize_scan import ScannedDevice
-from rigid_battery.orc_dashboard_server import create_dashboard_server
+from ridgid_battery.errors import DeviceNotFoundError
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.fnc_save_snapshot import save_snapshot
+from ridgid_battery.fnc_summarize_scan import ScannedDevice
+from ridgid_battery.orc_dashboard_server import create_dashboard_server
 from tests.fakes import fixture_snapshot
 
 CAPTURED = datetime(2026, 12, 7, 19, 7, 0, tzinfo=UTC)

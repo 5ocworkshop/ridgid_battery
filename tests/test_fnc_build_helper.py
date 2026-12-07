@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from rigid_battery.errors import HelperBuildError
-from rigid_battery.fnc_build_helper import BuildConfig, build_helper
+from ridgid_battery.errors import HelperBuildError
+from ridgid_battery.fnc_build_helper import BuildConfig, build_helper
 
 
 def _fake_csc(directory: Path, *, fail: bool = False) -> Path:

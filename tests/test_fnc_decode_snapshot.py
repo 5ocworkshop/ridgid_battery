@@ -5,8 +5,8 @@
 from dataclasses import replace
 from datetime import UTC, datetime
 
-from rigid_battery.dto_bridge import Characteristic
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.dto_bridge import Characteristic
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
 from tests.fakes import fixture_snapshot
 
 CAPTURED = datetime(2026, 12, 7, 19, 7, 0, tzinfo=UTC)

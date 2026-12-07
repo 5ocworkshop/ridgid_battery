@@ -4,20 +4,20 @@
 # <CLOG>Added contract v2 parser, BridgeRunner.write, and send_command tests covering notifications, fallback reads, and error responses.</CLOG>
 from pathlib import Path
 
-from rigid_battery.cls_bridge_runner import BridgeRunner
-from rigid_battery.col_encode_ridgid import (
+from ridgid_battery.cls_bridge_runner import BridgeRunner
+from ridgid_battery.col_encode_ridgid import (
     COMMAND_CHAR_UUID,
     HANDSHAKE_BYTES,
     RESPONSE_CHAR_UUID,
     RIDGID_SERVICE_UUID,
     encode_locate,
 )
-from rigid_battery.dto_bridge import Hello, NotifyPacket, WriteAck
-from rigid_battery.fnc_parse_bridge_line import parse_bridge_line
-from rigid_battery.fnc_send_command import send_command
+from ridgid_battery.dto_bridge import Hello, NotifyPacket, WriteAck
+from ridgid_battery.fnc_parse_bridge_line import parse_bridge_line
+from ridgid_battery.fnc_send_command import send_command
 from tests.fakes import END, make_fake_helper, recorded_argv
 
-HELLO_V2 = {"type": "hello", "schema": 2, "helper": "rigid-ble-bridge", "version": "0.2.0"}
+HELLO_V2 = {"type": "hello", "schema": 2, "helper": "ridgid-ble-bridge", "version": "0.2.0"}
 DEV = {
     "type": "device",
     "address": "F8F005000001",
@@ -28,9 +28,9 @@ DEV = {
 
 def test_parse_bridge_line_v2_write_and_notify() -> None:
     hello = parse_bridge_line(
-        '{"type":"hello","schema":2,"helper":"rigid-ble-bridge","version":"0.2.0"}'
+        '{"type":"hello","schema":2,"helper":"ridgid-ble-bridge","version":"0.2.0"}'
     )
-    assert hello == Hello(schema=2, helper="rigid-ble-bridge", version="0.2.0")
+    assert hello == Hello(schema=2, helper="ridgid-ble-bridge", version="0.2.0")
 
     ack = parse_bridge_line(
         f'{{"type":"write","service":"{RIDGID_SERVICE_UUID}","uuid":"{COMMAND_CHAR_UUID}",'

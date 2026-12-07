@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/fnc_load_snapshots.py</FILE> - <DESC>Load saved snapshot JSON files from disk and re-decode with current decoders.</DESC>
+# <FILE>src/ridgid_battery/fnc_load_snapshots.py</FILE> - <DESC>Load saved snapshot JSON files from disk and re-decode with current decoders.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Web dashboard slice.</WCTX>
 # <CLOG>Created snapshot loader supporting per-battery chronological grouping and live re-decoding.</CLOG>
@@ -8,10 +8,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from rigid_battery.col_snapshot_json import DOC_SCHEMA
-from rigid_battery.dto_bridge import Characteristic, DeviceInfo, Snapshot
-from rigid_battery.dto_decoded import DecodedField
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.col_snapshot_json import DOC_SCHEMA
+from ridgid_battery.dto_bridge import Characteristic, DeviceInfo, Snapshot
+from ridgid_battery.dto_decoded import DecodedField
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,5 +67,5 @@ def load_all_snapshots(data_dir: Path) -> dict[str, list[StoredSnapshot]]:
     }
 
 
-# <FILE>src/rigid_battery/fnc_load_snapshots.py</FILE> - <DESC>Load saved snapshot JSON files from disk and re-decode with current decoders.</DESC>
+# <FILE>src/ridgid_battery/fnc_load_snapshots.py</FILE> - <DESC>Load saved snapshot JSON files from disk and re-decode with current decoders.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

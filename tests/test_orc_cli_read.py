@@ -1,4 +1,4 @@
-# <FILE>tests/test_orc_cli_read.py</FILE> - <DESC>Acceptance tests for `rigid-battery read` through the CLI and subprocess path.</DESC>
+# <FILE>tests/test_orc_cli_read.py</FILE> - <DESC>Acceptance tests for `ridgid-battery read` through the CLI and subprocess path.</DESC>
 # <VERS>VERSION: 0.2.1</VERS>
 # <WCTX>Public repository cleanup.</WCTX>
 # <CLOG>Removed legacy app wording from file header.</CLOG>
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from rigid_battery.orc_cli import main
+from ridgid_battery.orc_cli import main
 from tests.fakes import HELLO, fixture_lines, make_fake_helper, recorded_argv
 
 
@@ -62,5 +62,5 @@ def test_read_bad_address() -> None:
     assert exc.value.code == 2
 
 
-# <FILE>tests/test_orc_cli_read.py</FILE> - <DESC>Acceptance tests for `rigid-battery read` through the CLI and subprocess path.</DESC>
+# <FILE>tests/test_orc_cli_read.py</FILE> - <DESC>Acceptance tests for `ridgid-battery read` through the CLI and subprocess path.</DESC>
 # <VERS>END OF VERSION: 0.2.1</VERS>

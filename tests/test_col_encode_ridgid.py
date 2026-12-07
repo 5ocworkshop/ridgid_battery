@@ -4,7 +4,7 @@
 # <CLOG>Added unit tests for passkey parsing, unprotected commands, protected commands, 20-byte weekly schedule bit-packing, and validation errors.</CLOG>
 import pytest
 
-from rigid_battery import col_encode_ridgid as enc
+from ridgid_battery import col_encode_ridgid as enc
 
 
 def test_parse_passkey_empty_ascii_hex_and_errors() -> None:

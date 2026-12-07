@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/orc_dashboard_server.py</FILE> - <DESC>Local stdlib HTTP server for the RIDGID battery dashboard and guarded control APIs.</DESC>
+# <FILE>src/ridgid_battery/orc_dashboard_server.py</FILE> - <DESC>Local stdlib HTTP server for the RIDGID battery dashboard and guarded control APIs.</DESC>
 # <VERS>VERSION: 0.2.0</VERS>
 # <WCTX>GATT write/control slice with strict lock/passkey safety guards on the local web server.</WCTX>
 # <CLOG>Added safe control endpoints (locate, sync-rtc, rename, alerts, check-passkey, edr) and gated lock/passkey behind allow_dangerous_writes + confirm=true.</CLOG>
@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from rigid_battery.col_address import normalize_address
-from rigid_battery.col_encode_ridgid import (
+from ridgid_battery.col_address import normalize_address
+from ridgid_battery.col_encode_ridgid import (
     encode_audio_alerts,
     encode_check_passkey,
     encode_delayed_lock,
@@ -28,12 +28,12 @@ from rigid_battery.col_encode_ridgid import (
     encode_unlock,
     parse_passkey,
 )
-from rigid_battery.col_snapshot_json import snapshot_document
-from rigid_battery.errors import DeviceNotFoundError, RigidBatteryError
-from rigid_battery.fnc_load_snapshots import load_all_snapshots
-from rigid_battery.fnc_send_command import CommandOutcome, EdrRecordPacket
-from rigid_battery.fnc_summarize_scan import ScannedDevice
-from rigid_battery.ui_render_dashboard import render_dashboard
+from ridgid_battery.col_snapshot_json import snapshot_document
+from ridgid_battery.errors import DeviceNotFoundError, RidgidBatteryError
+from ridgid_battery.fnc_load_snapshots import load_all_snapshots
+from ridgid_battery.fnc_send_command import CommandOutcome, EdrRecordPacket
+from ridgid_battery.fnc_summarize_scan import ScannedDevice
+from ridgid_battery.ui_render_dashboard import render_dashboard
 
 log = logging.getLogger(__name__)
 
@@ -101,12 +101,12 @@ def create_dashboard_server(
 
     def _require_send() -> SendFn:
         if send_fn is None:
-            raise RigidBatteryError("write commands are not configured on this server")
+            raise RidgidBatteryError("write commands are not configured on this server")
         return send_fn
 
     def _require_edr() -> EdrFn:
         if edr_fn is None:
-            raise RigidBatteryError("EDR requests are not configured on this server")
+            raise RidgidBatteryError("EDR requests are not configured on this server")
         return edr_fn
 
     class Handler(BaseHTTPRequestHandler):
@@ -252,11 +252,11 @@ def create_dashboard_server(
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
             except DeviceNotFoundError as exc:
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
-            except RigidBatteryError as exc:
+            except RidgidBatteryError as exc:
                 self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
 
     return ThreadingHTTPServer((host, port), Handler)
 
 
-# <FILE>src/rigid_battery/orc_dashboard_server.py</FILE> - <DESC>Local stdlib HTTP server for the RIDGID battery dashboard and guarded control APIs.</DESC>
+# <FILE>src/ridgid_battery/orc_dashboard_server.py</FILE> - <DESC>Local stdlib HTTP server for the RIDGID battery dashboard and guarded control APIs.</DESC>
 # <VERS>END OF VERSION: 0.2.0</VERS>

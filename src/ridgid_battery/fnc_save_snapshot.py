@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/fnc_save_snapshot.py</FILE> - <DESC>Persist a snapshot document atomically under a unique run-stamped name.</DESC>
+# <FILE>src/ridgid_battery/fnc_save_snapshot.py</FILE> - <DESC>Persist a snapshot document atomically under a unique run-stamped name.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 2 (read).</WCTX>
 # <CLOG>Created atomic, non-clobbering snapshot save.</CLOG>
@@ -7,9 +7,9 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from rigid_battery.col_snapshot_json import snapshot_document
-from rigid_battery.dto_bridge import Snapshot
-from rigid_battery.dto_decoded import DecodedField
+from ridgid_battery.col_snapshot_json import snapshot_document
+from ridgid_battery.dto_bridge import Snapshot
+from ridgid_battery.dto_decoded import DecodedField
 
 
 def save_snapshot(
@@ -35,5 +35,5 @@ def save_snapshot(
         return target
 
 
-# <FILE>src/rigid_battery/fnc_save_snapshot.py</FILE> - <DESC>Persist a snapshot document atomically under a unique run-stamped name.</DESC>
+# <FILE>src/ridgid_battery/fnc_save_snapshot.py</FILE> - <DESC>Persist a snapshot document atomically under a unique run-stamped name.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

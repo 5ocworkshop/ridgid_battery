@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from rigid_battery.dto_bridge import Characteristic, DeviceInfo, Snapshot
-from rigid_battery.fnc_parse_bridge_line import parse_bridge_line
+from ridgid_battery.dto_bridge import Characteristic, DeviceInfo, Snapshot
+from ridgid_battery.fnc_parse_bridge_line import parse_bridge_line
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -59,7 +59,7 @@ def fixture_snapshot(name: str = "read_r8400806.jsonl") -> Snapshot:
 HELLO: dict[str, Any] = {
     "type": "hello",
     "schema": 1,
-    "helper": "rigid-ble-bridge",
+    "helper": "ridgid-ble-bridge",
     "version": "0.1.0",
 }
 END: dict[str, Any] = {"type": "end", "ok": True}

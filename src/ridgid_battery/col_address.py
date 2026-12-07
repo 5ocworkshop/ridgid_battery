@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/col_address.py</FILE> - <DESC>Bluetooth address normalization and display formatting.</DESC>
+# <FILE>src/ridgid_battery/col_address.py</FILE> - <DESC>Bluetooth address normalization and display formatting.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created normalize_address and format_address.</CLOG>
@@ -20,5 +20,5 @@ def format_address(address: str) -> str:
     return ":".join(address[i : i + 2] for i in range(0, 12, 2))
 
 
-# <FILE>src/rigid_battery/col_address.py</FILE> - <DESC>Bluetooth address normalization and display formatting.</DESC>
+# <FILE>src/ridgid_battery/col_address.py</FILE> - <DESC>Bluetooth address normalization and display formatting.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

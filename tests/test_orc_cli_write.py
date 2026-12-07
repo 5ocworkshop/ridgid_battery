@@ -6,16 +6,16 @@ from pathlib import Path
 
 import pytest
 
-from rigid_battery.col_encode_ridgid import (
+from ridgid_battery.col_encode_ridgid import (
     COMMAND_CHAR_UUID,
     EDR_CHAR_UUID,
     RESPONSE_CHAR_UUID,
     RIDGID_SERVICE_UUID,
 )
-from rigid_battery.orc_cli import main
+from ridgid_battery.orc_cli import main
 from tests.fakes import END, make_fake_helper, recorded_argv
 
-HELLO_V2 = {"type": "hello", "schema": 2, "helper": "rigid-ble-bridge", "version": "0.2.0"}
+HELLO_V2 = {"type": "hello", "schema": 2, "helper": "ridgid-ble-bridge", "version": "0.2.0"}
 DEV = {
     "type": "device",
     "address": "F8F005000001",

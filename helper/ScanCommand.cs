@@ -8,7 +8,7 @@ using System.Threading;
 using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.Advertisement;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal static class ScanCommand
     {

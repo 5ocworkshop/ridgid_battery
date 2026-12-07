@@ -1,11 +1,11 @@
-# <FILE>src/rigid_battery/fnc_summarize_scan.py</FILE> - <DESC>Aggregate raw advertisements into one result per device.</DESC>
+# <FILE>src/ridgid_battery/fnc_summarize_scan.py</FILE> - <DESC>Aggregate raw advertisements into one result per device.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created per-address aggregation with RIDGID detection and signal ordering.</CLOG>
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from rigid_battery.dto_bridge import Advertisement
+from ridgid_battery.dto_bridge import Advertisement
 
 RIDGID_SERVICE_UUID = "445f2252-f66d-4e4d-9ec6-8cf4ce917611"
 RIDGID_NAME_PREFIX = "RIDGID"
@@ -54,5 +54,5 @@ def _merge(address: str, group: list[Advertisement]) -> ScannedDevice:
     )
 
 
-# <FILE>src/rigid_battery/fnc_summarize_scan.py</FILE> - <DESC>Aggregate raw advertisements into one result per device.</DESC>
+# <FILE>src/ridgid_battery/fnc_summarize_scan.py</FILE> - <DESC>Aggregate raw advertisements into one result per device.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

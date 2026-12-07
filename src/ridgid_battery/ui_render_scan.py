@@ -1,15 +1,15 @@
-# <FILE>src/rigid_battery/ui_render_scan.py</FILE> - <DESC>Render scan results as a plain-text table.</DESC>
+# <FILE>src/ridgid_battery/ui_render_scan.py</FILE> - <DESC>Render scan results as a plain-text table.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created scan table with summary line and wake-up hint when nothing is found.</CLOG>
-from rigid_battery.col_address import format_address
-from rigid_battery.fnc_summarize_scan import ScannedDevice
+from ridgid_battery.col_address import format_address
+from ridgid_battery.fnc_summarize_scan import ScannedDevice
 
 WAKE_HINT = (
     "No RIDGID battery heard. Packs appear to broadcast only while awake: try putting it on a "
     "tool or charger, or pressing the charge-gauge button, then scan again.\n"
     "Note: a battery that Windows is currently connected to may not broadcast; "
-    "`rigid-battery read <address>` can still reach it."
+    "`ridgid-battery read <address>` can still reach it."
 )
 
 
@@ -41,5 +41,5 @@ def render_scan(
     return "\n".join(lines)
 
 
-# <FILE>src/rigid_battery/ui_render_scan.py</FILE> - <DESC>Render scan results as a plain-text table.</DESC>
+# <FILE>src/ridgid_battery/ui_render_scan.py</FILE> - <DESC>Render scan results as a plain-text table.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

@@ -9,8 +9,8 @@ from typing import Any
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from rigid_battery.fnc_send_command import CommandOutcome
-from rigid_battery.orc_dashboard_server import create_dashboard_server
+from ridgid_battery.fnc_send_command import CommandOutcome
+from ridgid_battery.orc_dashboard_server import create_dashboard_server
 
 
 def _post(url: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:

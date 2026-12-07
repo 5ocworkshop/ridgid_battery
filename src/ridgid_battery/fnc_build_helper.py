@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/fnc_build_helper.py</FILE> - <DESC>Compile the Windows BLE helper with the in-box csc.exe; skip when sources are unchanged.</DESC>
+# <FILE>src/ridgid_battery/fnc_build_helper.py</FILE> - <DESC>Compile the Windows BLE helper with the in-box csc.exe; skip when sources are unchanged.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan): self-contained build, nothing installed on Windows.</WCTX>
 # <CLOG>Created hash-stamped, atomic helper build with stale-exe fallback when C: is unmounted.</CLOG>
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from rigid_battery.errors import HelperBuildError
+from ridgid_battery.errors import HelperBuildError
 
 log = logging.getLogger(__name__)
 
@@ -58,7 +58,7 @@ def wsl_to_windows(path: Path) -> str:
 def default_build_config(repo_root: Path) -> BuildConfig:
     return BuildConfig(
         sources=repo_root / "helper",
-        out_exe=repo_root / "build" / "rigid-ble-bridge.exe",
+        out_exe=repo_root / "build" / "ridgid-ble-bridge.exe",
         csc=Path(os.environ.get("RIDGID_CSC", str(DEFAULT_CSC))),
         references=DEFAULT_REFERENCES,
         to_windows=wsl_to_windows,
@@ -145,5 +145,5 @@ def _atomic_write(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
-# <FILE>src/rigid_battery/fnc_build_helper.py</FILE> - <DESC>Compile the Windows BLE helper with the in-box csc.exe; skip when sources are unchanged.</DESC>
+# <FILE>src/ridgid_battery/fnc_build_helper.py</FILE> - <DESC>Compile the Windows BLE helper with the in-box csc.exe; skip when sources are unchanged.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     /// <summary>Builds one flat JSON object; values are pre-rendered JSON fragments.</summary>
     internal sealed class JsonLine

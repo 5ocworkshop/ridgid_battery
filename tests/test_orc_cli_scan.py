@@ -1,4 +1,4 @@
-# <FILE>tests/test_orc_cli_scan.py</FILE> - <DESC>Acceptance tests for `rigid-battery scan` through the real CLI and subprocess path.</DESC>
+# <FILE>tests/test_orc_cli_scan.py</FILE> - <DESC>Acceptance tests for `ridgid-battery scan` through the real CLI and subprocess path.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created table, JSON, and error-exit tests using a fake helper.</CLOG>
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from rigid_battery.orc_cli import main
+from ridgid_battery.orc_cli import main
 from tests.fakes import END, HELLO, make_fake_helper, recorded_argv
 
 
@@ -68,5 +68,5 @@ def test_scan_rejects_bad_seconds(capsys: pytest.CaptureFixture[str]) -> None:
     assert exc.value.code == 2
 
 
-# <FILE>tests/test_orc_cli_scan.py</FILE> - <DESC>Acceptance tests for `rigid-battery scan` through the real CLI and subprocess path.</DESC>
+# <FILE>tests/test_orc_cli_scan.py</FILE> - <DESC>Acceptance tests for `ridgid-battery scan` through the real CLI and subprocess path.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

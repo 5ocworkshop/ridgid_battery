@@ -1,4 +1,4 @@
-{"type":"hello","schema":1,"helper":"rigid-ble-bridge","version":"0.1.0"}
+{"type":"hello","schema":1,"helper":"ridgid-ble-bridge","version":"0.1.0"}
 {"type":"device","address":"F8F005000001","name":"RIDGID Battery","connection":"Connected"}
 {"type":"char","service":"00001800-0000-1000-8000-00805f9b34fb","uuid":"00002a00-0000-1000-8000-00805f9b34fb","handle":2,"props":["Read"],"status":"Success","value":"5249444749442042617474657279"}
 {"type":"char","service":"00001800-0000-1000-8000-00805f9b34fb","uuid":"00002a01-0000-1000-8000-00805f9b34fb","handle":4,"props":["Read"],"status":"Success","value":"0000"}

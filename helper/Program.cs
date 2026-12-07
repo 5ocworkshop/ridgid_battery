@@ -6,15 +6,15 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal static class Program
     {
         private const string Version = "0.2.0";
         private const string Usage =
-            "usage: rigid-ble-bridge scan --seconds N\n" +
-            "       rigid-ble-bridge read --address HEX12 [--timeout-ms N]\n" +
-            "       rigid-ble-bridge write --address HEX12 --service UUID --char UUID --value HEX\n" +
+            "usage: ridgid-ble-bridge scan --seconds N\n" +
+            "       ridgid-ble-bridge read --address HEX12 [--timeout-ms N]\n" +
+            "       ridgid-ble-bridge write --address HEX12 --service UUID --char UUID --value HEX\n" +
             "                              [--handshake HEX] [--notify-char UUID] [--notify-wait-ms N]\n" +
             "                              [--notify-max N] [--response-char UUID] [--timeout-ms N]\n" +
             "Emits contract v2 JSON lines on stdout.";
@@ -27,7 +27,7 @@ namespace RigidBleBridge
                 Console.Error.WriteLine(Usage);
                 return args.Length == 0 ? 2 : 0;
             }
-            new JsonLine("hello").Int("schema", 2).Str("helper", "rigid-ble-bridge").Str("version", Version).Emit();
+            new JsonLine("hello").Int("schema", 2).Str("helper", "ridgid-ble-bridge").Str("version", Version).Emit();
             try
             {
                 switch (args[0])

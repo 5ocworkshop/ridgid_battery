@@ -5,7 +5,7 @@
 
 # RIDGID 18V OCTANE Battery Reader & Control Dashboard
 
-A local BLE diagnostic reader, control CLI, and web dashboard for **RIDGID 18V OCTANE Bluetooth** battery packs (`R8400803`, `R8400806`, `R8400809`, `R840088`). Built for WSL2 + Windows BLE using a small C# WinRT bridge (`build/rigid-ble-bridge.exe`) and zero-dependency Python 3.12+.
+A local BLE diagnostic reader, control CLI, and web dashboard for **RIDGID 18V OCTANE Bluetooth** battery packs (`R8400803`, `R8400806`, `R8400809`, `R840088`). Built for WSL2 + Windows BLE using a small C# WinRT bridge (`build/ridgid-ble-bridge.exe`) and zero-dependency Python 3.12+.
 
 > **Safety guardrails:** High-risk commands that can lock out a battery (`lock`) or set/clear a passkey (`passkey`) require explicit CLI confirmation flags (`--confirm-lock` / `--confirm-passkey`) and are **disabled (`403 Forbidden`) by default** on the local web server unless started with `--allow-dangerous-writes`. RIDGID 18V OCTANE packs have **no physical factory-reset button** to clear a lost passkey or locked battery.
 
@@ -23,8 +23,8 @@ RIDGID 18V OCTANE batteries sleep their BLE radio when idle (and may stay silent
    ```bash
    just scan
    # or longer window / show all nearby BLE devices:
-   uv run rigid-battery scan --seconds 20
-   uv run rigid-battery scan --seconds 20 --all
+   uv run ridgid-battery scan --seconds 20
+   uv run ridgid-battery scan --seconds 20 --all
    ```
 
 ### Troubleshooting Discovery
@@ -40,7 +40,7 @@ RIDGID 18V OCTANE batteries sleep their BLE radio when idle (and may stay silent
 ```bash
 just build-helper
 ```
-Compiles `helper/` into `build/rigid-ble-bridge.exe` via Windows `dotnet.exe` (works from WSL2 without mounting `C:`).
+Compiles `helper/` into `build/ridgid-ble-bridge.exe` via Windows `dotnet.exe` (works from WSL2 without mounting `C:`).
 
 ### 2. Scan & Read a Battery
 ```bash
@@ -56,35 +56,35 @@ just read F8:F0:05:00:00:01
 **Safe reversible commands:**
 ```bash
 # Flash LEDs and/or beep the battery buzzer to locate it
-uv run rigid-battery locate F8:F0:05:00:00:01 --mode both     # audio | visual | both | off
+uv run ridgid-battery locate F8:F0:05:00:00:01 --mode both     # audio | visual | both | off
 
 # Sync the battery's internal UTC clock to the host clock
-uv run rigid-battery sync-rtc F8:F0:05:00:00:01
+uv run ridgid-battery sync-rtc F8:F0:05:00:00:01
 
 # Set custom battery name (1..15 UTF-8 bytes)
-uv run rigid-battery rename F8:F0:05:00:00:01 "Shop 6Ah #1"
+uv run ridgid-battery rename F8:F0:05:00:00:01 "Shop 6Ah #1"
 
 # Configure on-pack audio alerts (or --clear to disable all)
-uv run rigid-battery alerts F8:F0:05:00:00:01 --enable BELOW_10_PERCENT DONE_CHARGING
-uv run rigid-battery alerts F8:F0:05:00:00:01 --clear
+uv run ridgid-battery alerts F8:F0:05:00:00:01 --enable BELOW_10_PERCENT DONE_CHARGING
+uv run ridgid-battery alerts F8:F0:05:00:00:01 --clear
 
 # Check whether a passkey is currently set on the pack
-uv run rigid-battery check-passkey F8:F0:05:00:00:01
+uv run ridgid-battery check-passkey F8:F0:05:00:00:01
 
 # Pull buffered EDR or amp-trace notification records
-uv run rigid-battery edr F8:F0:05:00:00:01 --kind edr-priority
+uv run ridgid-battery edr F8:F0:05:00:00:01 --kind edr-priority
 ```
 
 **Guarded high-risk commands (no physical factory reset exists on the pack):**
 ```bash
 # Unlocking is always allowed (pass --passkey if one is set)
-uv run rigid-battery lock F8:F0:05:00:00:01 unlock
+uv run ridgid-battery lock F8:F0:05:00:00:01 unlock
 
 # Enabling any lock mode (manual | proximity | delayed | scheduled) refuses without --confirm-lock
-uv run rigid-battery lock F8:F0:05:00:00:01 manual --confirm-lock
+uv run ridgid-battery lock F8:F0:05:00:00:01 manual --confirm-lock
 
 # Setting or clearing a passkey refuses without --confirm-passkey
-uv run rigid-battery passkey F8:F0:05:00:00:01 set --new 12345678 --confirm-passkey
+uv run ridgid-battery passkey F8:F0:05:00:00:01 set --new 12345678 --confirm-passkey
 ```
 
 ### 4. View the Web Dashboard

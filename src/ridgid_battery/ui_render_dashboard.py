@@ -1,14 +1,14 @@
-# <FILE>src/rigid_battery/ui_render_dashboard.py</FILE> - <DESC>Render a self-contained HTML5 + inline SVG web dashboard for RIDGID battery snapshots.</DESC>
+# <FILE>src/ridgid_battery/ui_render_dashboard.py</FILE> - <DESC>Render a self-contained HTML5 + inline SVG web dashboard for RIDGID battery snapshots.</DESC>
 # <VERS>VERSION: 0.4.0</VERS>
 # <WCTX>GATT write/control slice: add safe live-mode Controls panel in server mode while keeping static HTML read-only.</WCTX>
 # <CLOG>Added optional live-mode Controls card (locate, sync RTC, rename, alerts, passkey check) and kept lock/passkey hidden unless explicitly enabled.</CLOG>
 from html import escape
 
-from rigid_battery.col_address import format_address
-from rigid_battery.col_decode_ridgid import AUDIO_ALERT_BITS, PACK_STATUS_BITS
-from rigid_battery.col_snapshot_json import iso_utc
-from rigid_battery.dto_decoded import DecodedField
-from rigid_battery.fnc_load_snapshots import StoredSnapshot
+from ridgid_battery.col_address import format_address
+from ridgid_battery.col_decode_ridgid import AUDIO_ALERT_BITS, PACK_STATUS_BITS
+from ridgid_battery.col_snapshot_json import iso_utc
+from ridgid_battery.dto_decoded import DecodedField
+from ridgid_battery.fnc_load_snapshots import StoredSnapshot
 
 _CONF_LABELS = {"high": "HIGH", "medium": "MED", "low": "LOW", "unknown": "?"}
 
@@ -652,8 +652,8 @@ def render_dashboard(
         body = (
             '<div class="card">'
             '<h2 class="section-title">No battery snapshots saved yet</h2>'
-            '<p class="kpi-sub">Run <code class="mono">uv run rigid-battery scan</code> and '
-            '<code class="mono">uv run rigid-battery read &lt;ADDRESS&gt;</code> (or press Scan BLE in server mode).</p>'
+            '<p class="kpi-sub">Run <code class="mono">uv run ridgid-battery scan</code> and '
+            '<code class="mono">uv run ridgid-battery read &lt;ADDRESS&gt;</code> (or press Scan BLE in server mode).</p>'
             "</div>"
         )
 
@@ -684,5 +684,5 @@ def render_dashboard(
     )
 
 
-# <FILE>src/rigid_battery/ui_render_dashboard.py</FILE> - <DESC>Render a self-contained HTML5 + inline SVG web dashboard for RIDGID battery snapshots.</DESC>
+# <FILE>src/ridgid_battery/ui_render_dashboard.py</FILE> - <DESC>Render a self-contained HTML5 + inline SVG web dashboard for RIDGID battery snapshots.</DESC>
 # <VERS>END OF VERSION: 0.4.0</VERS>

@@ -2,8 +2,8 @@
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created rendering tests for found, none-found, and all-devices modes.</CLOG>
-from rigid_battery.fnc_summarize_scan import ScannedDevice
-from rigid_battery.ui_render_scan import render_scan
+from ridgid_battery.fnc_summarize_scan import ScannedDevice
+from ridgid_battery.ui_render_scan import render_scan
 
 DEV = ScannedDevice(
     address="F8F005000001",

@@ -8,7 +8,7 @@ using System.Globalization;
 using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.GenericAttributeProfile;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal static class ReadCommand
     {

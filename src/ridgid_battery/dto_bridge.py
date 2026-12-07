@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1/v2.</DESC>
+# <FILE>src/ridgid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1/v2.</DESC>
 # <VERS>VERSION: 0.2.0</VERS>
 # <WCTX>Helper contract v2: add write acknowledgment, notification packet, and WriteResult DTOs.</WCTX>
 # <CLOG>Added SUPPORTED_SCHEMAS (1, 2), WriteAck, NotifyPacket, and WriteResult immutable DTOs.</CLOG>
@@ -105,5 +105,5 @@ class WriteResult:
     response_char: Characteristic | None
 
 
-# <FILE>src/rigid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1/v2.</DESC>
+# <FILE>src/ridgid_battery/dto_bridge.py</FILE> - <DESC>Boundary DTOs mirroring helper JSON-lines contract v1/v2.</DESC>
 # <VERS>END OF VERSION: 0.2.0</VERS>

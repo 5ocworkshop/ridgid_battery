@@ -2,8 +2,8 @@
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created aggregation, RIDGID filtering, and ordering tests.</CLOG>
-from rigid_battery.dto_bridge import Advertisement
-from rigid_battery.fnc_summarize_scan import RIDGID_SERVICE_UUID, summarize_scan
+from ridgid_battery.dto_bridge import Advertisement
+from ridgid_battery.fnc_summarize_scan import RIDGID_SERVICE_UUID, summarize_scan
 
 
 def _adv(

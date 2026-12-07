@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/cls_bridge_runner.py</FILE> - <DESC>Run the Windows BLE helper and turn its contract output into DTOs or typed errors.</DESC>
+# <FILE>src/ridgid_battery/cls_bridge_runner.py</FILE> - <DESC>Run the Windows BLE helper and turn its contract output into DTOs or typed errors.</DESC>
 # <VERS>VERSION: 0.2.0</VERS>
 # <WCTX>Helper contract v2: add GATT write transport method.</WCTX>
 # <CLOG>Added BridgeRunner.write returning WriteResult with ack, notifications, and optional fallback response read.</CLOG>
@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from rigid_battery.dto_bridge import (
+from ridgid_battery.dto_bridge import (
     Advertisement,
     BridgeEnd,
     BridgeError,
@@ -20,20 +20,20 @@ from rigid_battery.dto_bridge import (
     WriteAck,
     WriteResult,
 )
-from rigid_battery.errors import (
+from ridgid_battery.errors import (
     BridgeProtocolError,
     DeviceNotFoundError,
     GattError,
     HelperBuildError,
     HelperTimeoutError,
     RadioUnavailableError,
-    RigidBatteryError,
+    RidgidBatteryError,
 )
-from rigid_battery.fnc_parse_bridge_line import parse_bridge_line
+from ridgid_battery.fnc_parse_bridge_line import parse_bridge_line
 
 log = logging.getLogger(__name__)
 
-_ERROR_MAP: dict[str, type[RigidBatteryError]] = {
+_ERROR_MAP: dict[str, type[RidgidBatteryError]] = {
     "device_not_found": DeviceNotFoundError,
     "radio_unavailable": RadioUnavailableError,
     "gatt_failed": GattError,
@@ -131,7 +131,7 @@ class BridgeRunner:
             )
         except FileNotFoundError as exc:
             raise HelperBuildError(
-                f"helper not found at {self._exe}; run `rigid-battery build-helper`"
+                f"helper not found at {self._exe}; run `ridgid-battery build-helper`"
             ) from exc
         except PermissionError as exc:
             raise HelperBuildError(f"helper at {self._exe} is not executable: {exc}") from exc
@@ -164,5 +164,5 @@ class BridgeRunner:
         return messages[1:-1]
 
 
-# <FILE>src/rigid_battery/cls_bridge_runner.py</FILE> - <DESC>Run the Windows BLE helper and turn its contract output into DTOs or typed errors.</DESC>
+# <FILE>src/ridgid_battery/cls_bridge_runner.py</FILE> - <DESC>Run the Windows BLE helper and turn its contract output into DTOs or typed errors.</DESC>
 # <VERS>END OF VERSION: 0.2.0</VERS>

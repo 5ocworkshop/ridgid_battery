@@ -1,10 +1,10 @@
-# <FILE>src/rigid_battery/col_encode_ridgid.py</FILE> - <DESC>Pure command-packet encoders and validators for RIDGID 18V OCTANE GATT control commands.</DESC>
+# <FILE>src/ridgid_battery/col_encode_ridgid.py</FILE> - <DESC>Pure command-packet encoders and validators for RIDGID 18V OCTANE GATT control commands.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>GATT write/control slice (docs/PROTOCOL.md section 6).</WCTX>
 # <CLOG>Implemented pure encoders for all 9 command opcodes, passkey validation, audio alert mask, and 20-byte weekly lock schedule bit-packing.</CLOG>
 from collections.abc import Iterable
 
-from rigid_battery.col_decode_ridgid import AUDIO_ALERT_BITS
+from ridgid_battery.col_decode_ridgid import AUDIO_ALERT_BITS
 
 RIDGID_SERVICE_UUID = "445f2252-f66d-4e4d-9ec6-8cf4ce917611"
 COMMAND_CHAR_UUID = "e50a1b8a-dddd-4b88-a75d-54d24d69efa4"
@@ -227,5 +227,5 @@ def encode_scheduled_lock(
     return bytes([0x03]) + _require_passkey_bytes(passkey) + bytes([0x04]) + schedule_20
 
 
-# <FILE>src/rigid_battery/col_encode_ridgid.py</FILE> - <DESC>Pure command-packet encoders and validators for RIDGID 18V OCTANE GATT control commands.</DESC>
+# <FILE>src/ridgid_battery/col_encode_ridgid.py</FILE> - <DESC>Pure command-packet encoders and validators for RIDGID 18V OCTANE GATT control commands.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

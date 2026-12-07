@@ -4,7 +4,7 @@
 // <CLOG>Created failure type (await helper lives in WinRt.cs).</CLOG>
 using System;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal sealed class BridgeFailure : Exception
     {

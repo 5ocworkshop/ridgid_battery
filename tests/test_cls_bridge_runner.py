@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from rigid_battery.cls_bridge_runner import BridgeRunner
-from rigid_battery.errors import (
+from ridgid_battery.cls_bridge_runner import BridgeRunner
+from ridgid_battery.errors import (
     BridgeProtocolError,
     DeviceNotFoundError,
     GattError,

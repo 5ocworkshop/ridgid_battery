@@ -1,10 +1,10 @@
-# <FILE>src/rigid_battery/col_decode_ridgid.py</FILE> - <DESC>Pure decoders for RIDGID OCTANE BLE GATT characteristics per docs/PROTOCOL.md.</DESC>
+# <FILE>src/ridgid_battery/col_decode_ridgid.py</FILE> - <DESC>Pure decoders for RIDGID OCTANE BLE GATT characteristics per docs/PROTOCOL.md.</DESC>
 # <VERS>VERSION: 0.4.0</VERS>
 # <WCTX>Public repository cleanup: remove legacy app references and internal vendor field names.</WCTX>
 # <CLOG>Standardized charge_taper_current field name and cleaned protocol docstrings and notes.</CLOG>
 from datetime import UTC, date, datetime, timedelta
 
-from rigid_battery.dto_decoded import DecodedField, JsonScalar
+from ridgid_battery.dto_decoded import DecodedField, JsonScalar
 
 CELLS = 5
 MIN_SERIAL_LEN = 7
@@ -625,5 +625,5 @@ def decode_raw_unknown(raw: bytes) -> list[DecodedField]:
     return [DecodedField("unknown", "raw", "Undecoded", raw.hex(), "", "unknown", note)]
 
 
-# <FILE>src/rigid_battery/col_decode_ridgid.py</FILE> - <DESC>Pure decoders for RIDGID OCTANE BLE GATT characteristics per docs/PROTOCOL.md.</DESC>
+# <FILE>src/ridgid_battery/col_decode_ridgid.py</FILE> - <DESC>Pure decoders for RIDGID OCTANE BLE GATT characteristics per docs/PROTOCOL.md.</DESC>
 # <VERS>END OF VERSION: 0.4.0</VERS>

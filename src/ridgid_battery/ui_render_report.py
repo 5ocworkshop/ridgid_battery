@@ -1,13 +1,13 @@
-# <FILE>src/rigid_battery/ui_render_report.py</FILE> - <DESC>Render a decoded snapshot as a grouped plain-text report with confidence tags.</DESC>
+# <FILE>src/ridgid_battery/ui_render_report.py</FILE> - <DESC>Render a decoded snapshot as a grouped plain-text report with confidence tags.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 2 (read).</WCTX>
 # <CLOG>Created grouped report renderer.</CLOG>
 from datetime import datetime
 
-from rigid_battery.col_address import format_address
-from rigid_battery.col_snapshot_json import iso_utc
-from rigid_battery.dto_bridge import Snapshot
-from rigid_battery.dto_decoded import DecodedField, JsonValue
+from ridgid_battery.col_address import format_address
+from ridgid_battery.col_snapshot_json import iso_utc
+from ridgid_battery.dto_bridge import Snapshot
+from ridgid_battery.dto_decoded import DecodedField, JsonValue
 
 GROUPS = (
     ("identity", "Identity"),
@@ -56,5 +56,5 @@ def render_report(snapshot: Snapshot, fields: list[DecodedField], captured: date
     return "\n".join(lines)
 
 
-# <FILE>src/rigid_battery/ui_render_report.py</FILE> - <DESC>Render a decoded snapshot as a grouped plain-text report with confidence tags.</DESC>
+# <FILE>src/ridgid_battery/ui_render_report.py</FILE> - <DESC>Render a decoded snapshot as a grouped plain-text report with confidence tags.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

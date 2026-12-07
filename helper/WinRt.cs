@@ -6,7 +6,7 @@ using System.Threading;
 using Windows.Foundation;
 using Windows.Storage.Streams;
 
-namespace RigidBleBridge
+namespace RidgidBleBridge
 {
     internal static class WinRt
     {

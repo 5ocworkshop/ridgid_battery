@@ -6,9 +6,9 @@ from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
-from rigid_battery.fnc_decode_snapshot import decode_snapshot
-from rigid_battery.fnc_load_snapshots import StoredSnapshot
-from rigid_battery.ui_render_dashboard import render_dashboard
+from ridgid_battery.fnc_decode_snapshot import decode_snapshot
+from ridgid_battery.fnc_load_snapshots import StoredSnapshot
+from ridgid_battery.ui_render_dashboard import render_dashboard
 from tests.fakes import fixture_snapshot
 
 CAPTURED = datetime(2026, 12, 7, 19, 7, 0, tzinfo=UTC)

@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/orc_logging_setup.py</FILE> - <DESC>Central stdlib logging configuration with per-module levels.</DESC>
+# <FILE>src/ridgid_battery/orc_logging_setup.py</FILE> - <DESC>Central stdlib logging configuration with per-module levels.</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 1 (scan).</WCTX>
 # <CLOG>Created stderr logging setup; RIDGID_LOG=module=LEVEL,... overrides per module.</CLOG>
@@ -20,5 +20,5 @@ def setup_logging(*, verbose: bool) -> None:
         logging.getLogger(name.strip()).setLevel(level.strip().upper() or "DEBUG")
 
 
-# <FILE>src/rigid_battery/orc_logging_setup.py</FILE> - <DESC>Central stdlib logging configuration with per-module levels.</DESC>
+# <FILE>src/ridgid_battery/orc_logging_setup.py</FILE> - <DESC>Central stdlib logging configuration with per-module levels.</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>

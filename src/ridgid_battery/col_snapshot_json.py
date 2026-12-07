@@ -1,4 +1,4 @@
-# <FILE>src/rigid_battery/col_snapshot_json.py</FILE> - <DESC>Serialize a snapshot plus decoded fields to the on-disk JSON document (schema 1).</DESC>
+# <FILE>src/ridgid_battery/col_snapshot_json.py</FILE> - <DESC>Serialize a snapshot plus decoded fields to the on-disk JSON document (schema 1).</DESC>
 # <VERS>VERSION: 0.1.0</VERS>
 # <WCTX>Slice 2 (read); reused by slice 3 (log).</WCTX>
 # <CLOG>Created snapshot_document.</CLOG>
@@ -6,8 +6,8 @@ from dataclasses import asdict
 from datetime import datetime
 from typing import Any
 
-from rigid_battery.dto_bridge import Snapshot
-from rigid_battery.dto_decoded import DecodedField
+from ridgid_battery.dto_bridge import Snapshot
+from ridgid_battery.dto_decoded import DecodedField
 
 DOC_SCHEMA = 1
 
@@ -39,5 +39,5 @@ def snapshot_document(
     }
 
 
-# <FILE>src/rigid_battery/col_snapshot_json.py</FILE> - <DESC>Serialize a snapshot plus decoded fields to the on-disk JSON document (schema 1).</DESC>
+# <FILE>src/ridgid_battery/col_snapshot_json.py</FILE> - <DESC>Serialize a snapshot plus decoded fields to the on-disk JSON document (schema 1).</DESC>
 # <VERS>END OF VERSION: 0.1.0</VERS>
